@@ -12,6 +12,10 @@ const config: CapacitorConfig = {
 			launchShowDuration: 2000,
 			backgroundColor: '#1f2937', // Dark theme background
 			showSpinner: false
+		},
+		FirebaseAuthentication: {
+			skipNativeAuth: false,
+			providers: ['google.com']
 		}
 	}
 };

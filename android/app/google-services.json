@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "26567605189",
+    "project_id": "forge-28087",
+    "storage_bucket": "forge-28087.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:26567605189:android:f2587fdc6b721dd598e9ac",
+        "android_client_info": {
+          "package_name": "com.forge.fitness"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "26567605189-5ik3368t106u69kth99lis7n3n3f2v7i.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBk1SGKB4RjV4JfYv6V3nr1VoDrusYI4v8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "26567605189-5ik3368t106u69kth99lis7n3n3f2v7i.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -2,6 +2,7 @@ import {
 	createUserWithEmailAndPassword,
 	signInWithEmailAndPassword,
 	signInWithPopup,
+	signInWithCredential,
 	GoogleAuthProvider,
 	signOut as firebaseSignOut,
 	updateProfile,
@@ -17,6 +18,8 @@ import type { User } from '$lib/types';
 import { deleteUserDataCompletely } from './firestore';
 import { deleteAllUserFiles } from './storage';
 import { db as dexieDb } from '$lib/db/dexie';
+import { Capacitor } from '@capacitor/core';
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
 
 // ============================================================================
 // Authentication Functions
@@ -52,11 +55,31 @@ export async function signInWithEmail(email: string, password: string): Promise<
 
 /**
  * Sign in with Google OAuth
+ * Uses native authentication on Android/iOS, popup on web
  */
 export async function signInWithGoogle(): Promise<FirebaseUser> {
-	const provider = new GoogleAuthProvider();
-	const userCredential = await signInWithPopup(auth, provider);
-	const user = userCredential.user;
+	let user: FirebaseUser;
+
+	if (Capacitor.isNativePlatform()) {
+		// Native platform (Android/iOS): Use Capacitor Firebase Authentication plugin
+		const result = await FirebaseAuthentication.signInWithGoogle();
+
+		// Get the ID token from the native sign-in
+		const idToken = result.credential?.idToken;
+		if (!idToken) {
+			throw new Error('No se pudo obtener el token de Google');
+		}
+
+		// Create Firebase credential and sign in to Firebase Auth
+		const credential = GoogleAuthProvider.credential(idToken);
+		const userCredential = await signInWithCredential(auth, credential);
+		user = userCredential.user;
+	} else {
+		// Web platform: Use popup authentication
+		const provider = new GoogleAuthProvider();
+		const userCredential = await signInWithPopup(auth, provider);
+		user = userCredential.user;
+	}
 
 	// Check if user document exists, create if not
 	const userDoc = await getDoc(doc(db, 'users', user.uid));
@@ -69,8 +92,12 @@ export async function signInWithGoogle(): Promise<FirebaseUser> {
 
 /**
  * Sign out current user
+ * Signs out from both Firebase Auth and native plugin (if on native platform)
  */
 export async function signOut(): Promise<void> {
+	if (Capacitor.isNativePlatform()) {
+		await FirebaseAuthentication.signOut();
+	}
 	await firebaseSignOut(auth);
 }
 
@@ -139,6 +166,7 @@ export async function reauthenticateWithPassword(password: string): Promise<void
 
 /**
  * Reauthenticate user with Google (for Google sign-in users)
+ * Uses native authentication on Android/iOS, popup on web
  */
 export async function reauthenticateWithGoogleProvider(): Promise<void> {
 	const user = auth.currentUser;
@@ -146,8 +174,22 @@ export async function reauthenticateWithGoogleProvider(): Promise<void> {
 		throw new Error('No authenticated user found');
 	}
 
-	const provider = new GoogleAuthProvider();
-	await reauthenticateWithPopup(user, provider);
+	if (Capacitor.isNativePlatform()) {
+		// Native platform: Use Capacitor Firebase Authentication plugin
+		const result = await FirebaseAuthentication.signInWithGoogle();
+
+		const idToken = result.credential?.idToken;
+		if (!idToken) {
+			throw new Error('No se pudo obtener el token de Google');
+		}
+
+		const credential = GoogleAuthProvider.credential(idToken);
+		await reauthenticateWithCredential(user, credential);
+	} else {
+		// Web platform: Use popup authentication
+		const provider = new GoogleAuthProvider();
+		await reauthenticateWithPopup(user, provider);
+	}
 }
 
 /**
