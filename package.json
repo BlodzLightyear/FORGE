@@ -1,0 +1,37 @@
+{
+	"name": "forge",
+	"version": "0.0.1",
+	"private": true,
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+	},
+	"devDependencies": {
+		"@capacitor/cli": "^8.0.1",
+		"@sveltejs/adapter-static": "^3.0.10",
+		"@sveltejs/kit": "^2.15.7",
+		"@sveltejs/vite-plugin-svelte": "^5.0.4",
+		"@vite-pwa/sveltekit": "^1.1.0",
+		"autoprefixer": "^10.4.23",
+		"daisyui": "^5.5.14",
+		"postcss": "^8.5.6",
+		"svelte": "^5.3.4",
+		"svelte-check": "^4.0.0",
+		"tailwindcss": "^3.4.19",
+		"typescript": "^5.7.2",
+		"vite": "^6.0.5"
+	},
+	"type": "module",
+	"dependencies": {
+		"@capacitor/camera": "^8.0.0",
+		"@capacitor/core": "^8.0.1",
+		"@capacitor/network": "^8.0.0",
+		"@capacitor/preferences": "^8.0.0",
+		"chart.js": "^4.5.1",
+		"dexie": "^4.2.1",
+		"firebase": "^12.8.0"
+	}
+}

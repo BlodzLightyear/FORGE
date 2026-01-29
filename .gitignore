@@ -1,0 +1,29 @@
+.DS_Store
+node_modules
+/build
+/.svelte-kit
+/package
+.env
+.env.*
+!.env.example
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Capacitor
+/capacitor/android/app/build
+/capacitor/ios/App/build
+/capacitor/android/.idea
+/capacitor/android/.gradle
+/capacitor/ios/Pods
+/capacitor/ios/Podfile.lock
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+nul
